@@ -31,7 +31,7 @@ Pkg.Apps.add(url = "https://github.com/GunnarFarneback/Gossamer.jl.git")
 ```
 
 As is common for Julia Apps, you also need to have `~/.julia/bin` in
-your PATH.
+your `PATH`.
 
 ### Static Compilation
 
@@ -84,3 +84,13 @@ a directory, shown as a git diff:
 ```
 gossamer -cdv src
 ```
+
+## Formatting Rules
+
+Gossamer *only* makes whitespace changes and, except for sometimes
+adding empty lines, does not change where lines are broken.
+
+The formatting rules documentation is split into two sections:
+
+* [Inline space](docs/inline_space.md) - space around operators.
+* [Indentation](docs/indentation.md) - space at the start of lines.
