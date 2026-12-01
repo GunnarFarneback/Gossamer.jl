@@ -2,16 +2,27 @@ if VERSION < v"1.14-" || VERSION >= v"1.15-"
     error("Only Julia 1.14 is supported, not $VERSION")
 end
 
+# When called from the App's --self-compile, the LOAD_PATH is too
+# restricted for what we need to do.
+if !("@" in LOAD_PATH && "@stdlib" in LOAD_PATH)
+    empty!(LOAD_PATH)
+    push!(LOAD_PATH, "@", "@stdlib")
+end
+
 using Pkg
-Pkg.activate(@__DIR__)
+Pkg.activate(@__DIR__, io = devnull)
 Pkg.instantiate()
 
 import Gossamer
 import JuliaSyntax
-using StaticRuntime: compile_executable, @device_override, StaticIO, STDERR
+using StaticRuntime: compile_executable, @device_override
+# When Automa is loaded, StaticRuntime can replace some calls to
+# libpcre2 with Julia code. Specifically it can replace all uses in
+# OptParse.
+import Automa
 
-# Changes:
-# * Only show parse errors from JuliaSyntax.
+# Only show parse errors from JuliaSyntax. General `showerror` is too
+# dynamic for static compilation.
 @device_override function Gossamer._showerror(e)
     if e isa JuliaSyntax.ParseError
         showerror(stderr, e)
@@ -19,9 +30,15 @@ using StaticRuntime: compile_executable, @device_override, StaticIO, STDERR
     end
 end
 
-# Convince StaticRuntime that it's fine to print color. (This is not
-# always correct, such as when piping output to a file.)
-Base.get(::StaticIO, key::Symbol, default) = (key == :color) ? true : default
+@device_override function Gossamer.self_compile()
+    println(stderr,  "Gossamer is already compiled.")
+    return 0
+end
 
-compile_executable(Gossamer.main, (Vector{String},), @__DIR__, "gossamer",
-                   libraries = :bundle, small = true)
+exe_path = get(ARGS, 1, joinpath(@__DIR__, "gossamer"))
+
+mktempdir() do tmpdir
+    compile_executable(Gossamer.main, (Vector{String},), tmpdir, "gossamer",
+                       libraries = :replace, small = true)
+    mv(joinpath(tmpdir, "gossamer"), exe_path, force = true)
+end

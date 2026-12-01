@@ -11,6 +11,7 @@ const parser = record((check = flag("-c", "--check"),
                                                         str("STDIN-FILENAME"))),
                        verbose = flag("-v", "--verbose"),
                        version = flag("--version"),
+                       self_compile = flag("--self-compile"),
                        files = many(arg(str("FILE")))))
 
 function parse_options(args)
@@ -68,4 +69,9 @@ OPTIONS
 
        --version
            Print Gossamer and julia version information.
+
+       --self-compile
+           Statically compile Gossamer and replace the installed App with the
+           static binary. Removes startup latency. Requires Julia 1.14 and is
+           at the moment not supported on Windows.
 """

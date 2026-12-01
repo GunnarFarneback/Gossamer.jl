@@ -10,7 +10,7 @@ end
 
 function main_loop(options)
     (; check, diff, help, inplace, lines, output, stdin_filename, verbose,
-     version, files) = options
+     version, self_compile, files) = options
 
     # Ignore all other command line arguments if --version is present.
     if version
@@ -23,6 +23,11 @@ function main_loop(options)
     if help
         println(stdout, usage_help)
         return 0
+    end
+
+    # And finally --self-compile.
+    if self_compile
+        return Gossamer.self_compile()
     end
 
     isempty(lines) || return fatal("--lines is not supported yet.")
@@ -157,4 +162,33 @@ function add_jl_files_recursively!(filenames, dir)
         end
     end
     return
+end
+
+function self_compile()
+    if VERSION < v"1.14-" || VERSION >= v"1.15-"
+        @error("Self compile is only supported when the Gossamer App is installed with Julia 1.14. Detected Julia version is $VERSION.")
+        return 1
+    end
+
+    if Sys.iswindows()
+        @error("Self compile is not yet supported on Windows.")
+        return 1
+    end
+
+    app_location = joinpath(first(DEPOT_PATH), "bin", "gossamer")
+    if !isfile(app_location)
+        @error("Expected the Gossamer App to be installed at $(app_location) but there is no file there.")
+    end
+
+    static_dir = abspath(@__DIR__, "../staticcompiler")
+    script = joinpath(static_dir, "static_compile.jl")
+    println("Compiling Gossamer. This might take a while.")
+    try
+        run(`$(Base.julia_cmd()) --project=$(static_dir) $(script) $(app_location)`)
+    catch e
+        @error("Failed to build static binary.")
+        return 1
+    end
+
+    return 0
 end
