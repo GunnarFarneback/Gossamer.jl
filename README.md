@@ -1,16 +1,3 @@
-# Notes for staticruntime branch
-
-Build static executable with
-```
-julia staticcompiler/static_compile.jl
-```
-
-The Julia version must be 1.14. Once built, the
-`staticcompiler/gossamer` binary can be used in the same way as the
-`gossamer` App.
-
----
-
 # Gossamer Julia Code Formatter
 
 Gossamer is a Julia code formatter which gives your code a gossamer
@@ -46,6 +33,21 @@ Pkg.Apps.add(url = "https://github.com/GunnarFarneback/Gossamer.jl.git")
 As is common for Julia Apps, you also need to have `~/.julia/bin` in
 your PATH.
 
+### Static Compilation
+
+You can eliminate the startup latency by compiling Gossamer with
+
+```
+gossamer --self-compile
+```
+
+This feature requires that Gossamer is installed with Julia 1.14.
+It is not yet available on Windows.
+
+The compilation is done in a way that is not supported by `Pkg` and
+therefore needs to be repeated after re-installing or updating the
+App.
+
 ## Usage
 
 Run
@@ -65,7 +67,7 @@ gossamer src/Gossamer.jl
 ```
 
 Check what changes `gossamer` would make to all Julia source files in
-a directory, shown as a git diff.
+a directory, shown as a git diff:
 
 ```
 gossamer -cdv src
