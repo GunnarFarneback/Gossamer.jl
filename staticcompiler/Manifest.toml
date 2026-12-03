@@ -3,7 +3,7 @@
 environment_id = "5d369c24-da19-4b43-8be3-0edba74532ee"  # generated
 julia_version = "1.14.0-beta1"
 manifest_format = "2.2"
-project_hash = "2d500f43092c3b7260f4aff305a121bcd65f2814"
+project_hash = "2630f7f9f615e3db3009d1be2ea80bd6a7e20470"
 
 [[deps.Accessors]]
 deps = ["CompositionsBase", "ConstructionBase", "Dates", "InverseFunctions", "MacroTools"]
@@ -609,9 +609,8 @@ version = "1.11.0"
 
 [[deps.StaticCompiler]]
 deps = ["Clang_jll", "GPUCompiler", "LLD_jll", "LLVM", "Libdl", "StaticTools"]
-git-tree-sha1 = "e0e9681ef8ce448e1ed8fd2cfb7e4b13407870ce"
-repo-rev = "cross-target"
-repo-url = "https://github.com/tshort/StaticCompiler.jl.git"
+git-tree-sha1 = "9b7096392be45a2eff88c28775f51c2c9739da7b"
+registries = "General"
 uuid = "81625895-6c0f-48fc-b932-11a18313743c"
 version = "0.8.0"
 
@@ -629,11 +628,10 @@ version = "0.8.0"
 
 [[deps.StaticRuntime]]
 deps = ["GPUCompiler", "InteractiveUtils", "LLVM", "Libdl", "Mingw_jll", "Pkg", "PrecompileTools", "Reexport", "StaticCompiler", "StaticTools", "Test"]
-git-tree-sha1 = "b177cc14563eb4ca004fe50eb938bdc82695ec28"
-repo-rev = "main"
-repo-url = "https://github.com/brenhinkeller/StaticRuntime.jl.git"
+git-tree-sha1 = "56cc4c10390abe4787453dc4a61f112dfe180501"
+registries = "General"
 uuid = "d747b762-a330-4f6e-bc20-fedef305c130"
-version = "0.1.1"
+version = "0.2.0"
 
     [deps.StaticRuntime.extensions]
     StaticRuntimeAutomaExt = "Automa"

@@ -12,8 +12,6 @@ utf8proc_jll = "00992c89-a35c-5347-9984-e6609dacc59a"
 
 [sources]
 Gossamer = {path = ".."}
-StaticCompiler = {rev = "cross-target", url = "https://github.com/tshort/StaticCompiler.jl.git"}
-StaticRuntime = {rev = "main", url = "https://github.com/brenhinkeller/StaticRuntime.jl.git"}
 
 [compat]
 JuliaSyntax = "1.0.2"
