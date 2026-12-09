@@ -42,7 +42,6 @@ gossamer --self-compile
 ```
 
 This feature requires that Gossamer is installed with Julia 1.14.
-It is not yet available on Windows.
 
 The compilation is done in a way that is not supported by `Pkg` and
 therefore needs to be repeated after re-installing or updating the

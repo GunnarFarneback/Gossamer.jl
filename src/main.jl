@@ -170,11 +170,6 @@ function self_compile()
         return 1
     end
 
-    if Sys.iswindows()
-        @error("Self compile is not yet supported on Windows.")
-        return 1
-    end
-
     app_location = joinpath(first(DEPOT_PATH), "bin", "gossamer")
     if !isfile(app_location)
         @error("Expected the Gossamer App to be installed at $(app_location) but there is no file there.")
