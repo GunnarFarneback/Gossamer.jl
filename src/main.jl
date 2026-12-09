@@ -105,7 +105,7 @@ function format_file(filename, content, index, number_of_files, options)
 
     if !check
         if inplace
-            success || write_node(filename, output)
+            success && write_node(filename, node)
         elseif isnothing(output) || output == "-"
             write_node(stdout, node)
         else
