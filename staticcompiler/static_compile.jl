@@ -30,15 +30,14 @@ import Automa
     end
 end
 
-@device_override function Gossamer.self_compile()
-    println(stderr,  "Gossamer is already compiled.")
-    return 0
-end
+@device_override Gossamer.self_compile() = Gossamer.self_compile_is_compiled()
+@device_override Gossamer.self_uncompile() = Gossamer.self_uncompile_is_compiled()
 
 exe_path = get(ARGS, 1, joinpath(@__DIR__, "gossamer"))
+suffix = Sys.iswindows() ? ".exe" : ""
 
 mktempdir() do tmpdir
     compile_executable(Gossamer.main, (Vector{String},), tmpdir, "gossamer",
                        libraries = :replace, small = true)
-    mv(joinpath(tmpdir, "gossamer"), exe_path, force = true)
+    mv(joinpath(tmpdir, "gossamer" * suffix), exe_path * suffix, force = true)
 end

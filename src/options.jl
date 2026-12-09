@@ -12,6 +12,7 @@ const parser = record((check = flag("-c", "--check"),
                        verbose = flag("-v", "--verbose"),
                        version = flag("--version"),
                        self_compile = flag("--self-compile"),
+                       self_uncompile = flag("--self-uncompile"),
                        files = many(arg(str("FILE")))))
 
 function parse_options(args)
@@ -74,4 +75,8 @@ OPTIONS
            Statically compile Gossamer and replace the installed App with the
            static binary. Removes startup latency. Requires Julia 1.14 and is
            at the moment not supported on Windows.
+
+       --self-uncompile
+           Undo the effect of `--self-compile` and restore normal App
+           installation.
 """

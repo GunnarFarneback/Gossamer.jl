@@ -10,7 +10,7 @@ end
 
 function main_loop(options)
     (; check, diff, help, inplace, lines, output, stdin_filename, verbose,
-     version, self_compile, files) = options
+     version, self_compile, self_uncompile, files) = options
 
     # Ignore all other command line arguments if --version is present.
     if version
@@ -25,9 +25,15 @@ function main_loop(options)
         return 0
     end
 
-    # And finally --self-compile.
+    # And finally --self-compile and --self-uncompile.
+    if self_compile && self_uncompile
+        return fatal("--self-compile and --self-uncompile can not be run at the same time.")
+    end
     if self_compile
         return Gossamer.self_compile()
+    end
+    if self_uncompile
+        return Gossamer.self_uncompile()
     end
 
     isempty(lines) || return fatal("--lines is not supported yet.")
@@ -171,8 +177,14 @@ function self_compile()
     end
 
     app_location = joinpath(first(DEPOT_PATH), "bin", "gossamer")
-    if !isfile(app_location)
+    suffix = Sys.iswindows() ? ".bat" : ""
+    if !isfile(app_location * suffix)
         @error("Expected the Gossamer App to be installed at $(app_location) but there is no file there.")
+        return 1
+    end
+
+    if !Sys.iswindows()
+        mv(app_location, app_location * ".sh", force = true)
     end
 
     static_dir = abspath(@__DIR__, "../staticcompiler")
@@ -185,5 +197,29 @@ function self_compile()
         return 1
     end
 
+    return 0
+end
+
+function self_compile_is_compiled()
+    println(stderr,  "Gossamer is already compiled.")
+    return 0
+end
+
+function self_uncompile()
+    println(stderr,  "Gossamer is not compiled.")
+    return 0
+end
+
+function self_uncompile_is_compiled()
+    app_location = joinpath(first(DEPOT_PATH), "bin", "gossamer")
+    if Sys.iswindows()
+        mv(app_location * ".exe", app_location * ".old.exe", force = true)
+    else
+        if !isfile(app_location * ".sh")
+            @error "Could not find backup copy of App from before compilation. You need to reinstall the App to stop using the compiled version."
+            return 1
+        end
+        mv(app_location * ".sh", app_location, force = true)
+    end
     return 0
 end
