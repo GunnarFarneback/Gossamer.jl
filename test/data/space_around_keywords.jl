@@ -31,3 +31,7 @@ end
 try #try
 catch e
 end
+##
+while(false)end
+#
+while (false) end

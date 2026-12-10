@@ -27,7 +27,8 @@ function format_spaces!(node::Node)
                 inhibit_next = space_around_binary_operator(node)
             end
             space_after_comment(node)
-            space_before_do(node)
+            space_before_kinds(node, K"do", K"end", K"catch")
+            space_after_kinds(node, K"if", K"while", K"try", K"catch")
             node = move_right(node)
         end
         if inhibit_next
@@ -252,11 +253,26 @@ function rstrip_line(line)
     return rstrip(line, (' ', '\t')) * suffix
 end
 
-function space_before_do(node)
+function space_before_kinds(node, kinds...)
     is_leaf(node) || return
-    iskind(node, K"do") || return
-    iskind(move_left(node), K"Whitespace") && return
+    iskind(node, kinds...) || return
+    node′ = move_left_to_leaf(node)
+    while !is_root(node′) && isempty(node′.text)
+        node′ = move_left_to_leaf(node′)
+    end
+    iskind(node′, K"Whitespace", K"NewlineWs") && return
     insert_space!(node.parent, node.index)
+end
+
+function space_after_kinds(node, kinds...)
+    is_leaf(node) || return
+    iskind(node, kinds...) || return
+    node′ = move_right_to_leaf(node)
+    while !is_root(node′) && isempty(node′.text)
+        node′ = move_right_to_leaf(node′)
+    end
+    iskind(node′, K"Whitespace", K"NewlineWs", K";") && return
+    insert_space!(node.parent, node.index + 1)
 end
 
 function insert_space!(node, index)
