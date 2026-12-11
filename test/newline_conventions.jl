@@ -15,7 +15,7 @@
             # newlines.
             @test out_lf == replace(replace(out_lf, "\n" => "\r\n"), "\r\n" => "\n")
             @test out_crlf == replace(replace(out_crlf, "\r\n" => "\n"), "\n" => "\r\n")
-            # Test that the formattings match.
+            # Test that the formatting matches.
             @test out_lf == replace(out_crlf, "\r\n" => "\n")
         end
     end

@@ -1,2 +1,4 @@
 Manifest.toml
 test/packages
+staticcompiler/gossamer
+staticcompiler/gossamer.*

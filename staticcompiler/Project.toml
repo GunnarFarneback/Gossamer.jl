@@ -1,0 +1,21 @@
+[deps]
+Automa = "67c07d97-cdcb-5c2c-af73-a7f9c32a568b"
+Gossamer = "c70913f9-ccc6-419f-8474-1c837f9a30c0"
+JuliaSyntax = "70703baa-626e-46a2-a12c-08ffd08c73b4"
+OptParse = "1244ff17-1aa7-4121-9347-f4ead108e58f"
+Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+Preferences = "21216c6a-2e73-6563-6e65-726566657250"
+StaticRuntime = "d747b762-a330-4f6e-bc20-fedef305c130"
+utf8proc_jll = "00992c89-a35c-5347-9984-e6609dacc59a"
+
+[sources]
+Gossamer = {path = ".."}
+
+[compat]
+Automa = "1.2"
+JuliaSyntax = "1.0.2"
+OptParse = "0.4.3"
+Preferences = "1.6"
+StaticRuntime = "0.3"
+julia = "=1.14"
+utf8proc_jll = "2.12"

@@ -33,6 +33,33 @@ Pkg.Apps.add(url = "https://github.com/GunnarFarneback/Gossamer.jl.git")
 As is common for Julia Apps, you also need to have `~/.julia/bin` in
 your PATH.
 
+### Static Compilation
+
+You can eliminate the startup latency by compiling Gossamer with
+
+```
+gossamer --self-compile
+```
+
+and restore it to a normal app installation with
+
+```
+gossamer --self-uncompile
+```
+
+This feature requires that Gossamer is installed with Julia 1.14.
+
+*The compilation is done in a way that is not supported by `Pkg`*.
+
+* On Linux compilation needs to be repeated after re-installing or
+updating the App.
+
+* On Windows it is necessary to uncompile for an App update to become
+effective.
+
+* If the app is removed by `Pkg` while it is compiled, it will still
+be there and keep working.
+
 ## Usage
 
 Run
@@ -52,7 +79,7 @@ gossamer src/Gossamer.jl
 ```
 
 Check what changes `gossamer` would make to all Julia source files in
-a directory, shown as a git diff.
+a directory, shown as a git diff:
 
 ```
 gossamer -cdv src
