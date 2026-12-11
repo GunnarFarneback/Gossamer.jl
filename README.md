@@ -49,16 +49,16 @@ gossamer --self-uncompile
 
 This feature requires that Gossamer is installed with Julia 1.14.
 
-*The compilation is done in a way that is not supported by `Pkg`*.
+**The compilation is done in a way that is not supported by `Pkg`.**
 
 * On Linux compilation needs to be repeated after re-installing or
-updating the App.
+  updating the App.
 
 * On Windows it is necessary to uncompile for an App update to become
-effective.
+  effective.
 
-* If the app is removed by `Pkg` while it is compiled, it will still
-be there and keep working.
+  * If the app is removed by `Pkg` while it is compiled, it will still
+    be there and keep working.
 
 ## Usage
 
