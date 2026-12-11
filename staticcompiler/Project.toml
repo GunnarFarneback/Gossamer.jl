@@ -12,8 +12,10 @@ utf8proc_jll = "00992c89-a35c-5347-9984-e6609dacc59a"
 Gossamer = {path = ".."}
 
 [compat]
+Automa = "1.2"
 JuliaSyntax = "1.0.2"
 OptParse = "0.4.3"
 Preferences = "1.6"
+StaticRuntime = "0.3"
 julia = "=1.14"
 utf8proc_jll = "2.12"

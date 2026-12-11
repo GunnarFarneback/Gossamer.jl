@@ -15,7 +15,7 @@ Pkg.instantiate()
 
 import Gossamer
 import JuliaSyntax
-using StaticRuntime: compile_executable, @device_override
+using StaticRuntime: compile_executable, @override
 # When Automa is loaded, StaticRuntime can replace some calls to
 # libpcre2 with Julia code. Specifically it can replace all uses in
 # OptParse.
@@ -23,15 +23,15 @@ import Automa
 
 # Only show parse errors from JuliaSyntax. General `showerror` is too
 # dynamic for static compilation.
-@device_override function Gossamer._showerror(e)
+@override function Gossamer._showerror(e)
     if e isa JuliaSyntax.ParseError
         showerror(stderr, e)
         println(stderr)
     end
 end
 
-@device_override Gossamer.self_compile() = Gossamer.self_compile_is_compiled()
-@device_override Gossamer.self_uncompile() = Gossamer.self_uncompile_is_compiled()
+@override Gossamer.self_compile() = Gossamer.self_compile_is_compiled()
+@override Gossamer.self_uncompile() = Gossamer.self_uncompile_is_compiled()
 
 exe_path = get(ARGS, 1, joinpath(@__DIR__, "gossamer"))
 suffix = Sys.iswindows() ? ".exe" : ""
