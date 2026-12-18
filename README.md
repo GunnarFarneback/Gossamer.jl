@@ -62,13 +62,13 @@ This feature requires that Gossamer is installed with Julia 1.14.
 
 ## Usage
 
-Run
-```
-gossamer --help
-```
-for usage instructions.
+The command line options are documented in the [usage
+instructions](docs/usage.md) and can also be found by running
+`gossamer --help`. Single character flags can be collapsed. E.g. `-c
+-d -v` can be shortened to `-cdv`.
 
-The command line interface is compatible with Runic and JuliaFormatter.
+The command line interface is compatible with Runic and JuliaFormatter
+for common functionality.
 
 ## Examples
 
