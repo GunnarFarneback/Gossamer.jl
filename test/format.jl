@@ -1,5 +1,3 @@
-using Gossamer: format_string
-
 # Define a custom AbstractTestSet to suppress useless backtraces on
 # failures. This just wraps a DefaultTestSet and overrides the
 # printing of failures.

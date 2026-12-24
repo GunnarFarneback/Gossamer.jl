@@ -12,3 +12,7 @@ end
 @testset "Newline conventions" begin
     include("newline_conventions.jl")
 end
+
+@testset "Line ranges" begin
+    include("line_ranges.jl")
+end

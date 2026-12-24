@@ -169,21 +169,24 @@ function parse_string(raw)
     return node
 end
 
-# TODO: Replace recursion with iterative node tree traversal.
+# Write the text of all leaf nodes.
+#
+# Note: This function has more methods in `lines.jl`.
 function write_node(io::IO, node::Node)
-    if isempty(node.children)
-        print(io, node.text)
-    else
-        for child in node.children
-            write_node(io, child)
-        end
+    isempty(node.children) && return
+    while true
+        is_leaf(node) && print(io, node.text)
+        node = move_right(node)
+        is_root(node) && break
     end
+    return
 end
 
 function write_node(filename::AbstractString, node::Node)
     open(filename, "w") do io
         write_node(io, node)
     end
+    return
 end
 
 function write_node(node::Node)
