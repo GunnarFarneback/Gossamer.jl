@@ -31,7 +31,7 @@ Pkg.Apps.add(url = "https://github.com/GunnarFarneback/Gossamer.jl.git")
 ```
 
 As is common for Julia Apps, you also need to have `~/.julia/bin` in
-your PATH.
+your `PATH`.
 
 ### Static Compilation
 
@@ -49,26 +49,26 @@ gossamer --self-uncompile
 
 This feature requires that Gossamer is installed with Julia 1.14.
 
-*The compilation is done in a way that is not supported by `Pkg`*.
+**The compilation is done in a way that is not supported by `Pkg`.**
 
 * On Linux compilation needs to be repeated after re-installing or
-updating the App.
+  updating the App.
 
 * On Windows it is necessary to uncompile for an App update to become
-effective.
+  effective.
 
-* If the app is removed by `Pkg` while it is compiled, it will still
-be there and keep working.
+  * If the app is removed by `Pkg` while it is compiled, it will still
+    be there and keep working.
 
 ## Usage
 
-Run
-```
-gossamer --help
-```
-for usage instructions.
+The command line options are documented in the [usage
+instructions](docs/usage.md) and can also be found by running
+`gossamer --help`. Single character flags can be collapsed. E.g. `-c
+-d -v` can be shortened to `-cdv`.
 
-The command line interface is compatible with Runic and JuliaFormatter.
+The command line interface is compatible with Runic and JuliaFormatter
+for common functionality.
 
 ## Examples
 
@@ -84,3 +84,13 @@ a directory, shown as a git diff:
 ```
 gossamer -cdv src
 ```
+
+## Formatting Rules
+
+Gossamer *only* makes whitespace changes and, except for sometimes
+adding empty lines, does not change where lines are broken.
+
+The formatting rules documentation is split into two sections:
+
+* [Inline space](docs/inline_space.md) - space around operators.
+* [Indentation](docs/indentation.md) - space at the start of lines.

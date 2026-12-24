@@ -16,6 +16,7 @@ Pkg.instantiate()
 import Gossamer
 import JuliaSyntax
 using StaticRuntime: compile_executable, @override
+import Clang_jll
 # When Automa is loaded, StaticRuntime can replace some calls to
 # libpcre2 with Julia code. Specifically it can replace all uses in
 # OptParse.
