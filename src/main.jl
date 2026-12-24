@@ -27,7 +27,7 @@ function main_loop(options)
 
     # And finally --self-compile and --self-uncompile.
     if self_compile && self_uncompile
-        return fatal("--self-compile and --self-uncompile can not be run at the same time.")
+        return fatal("--self-compile and --self-uncompile can not be run at the same time")
     end
     if self_compile
         return Gossamer.self_compile()
@@ -36,7 +36,8 @@ function main_loop(options)
         return Gossamer.self_uncompile()
     end
 
-    isempty(lines) || return fatal("--lines is not supported yet.")
+    parsed_lines, error_message = parse_lines(lines)
+    isempty(error_message) || return fatal(error_message)
 
     inplace && !isnothing(output) && return(fatal("options `--inplace` and `--output` are mutually exclusive"))
 
@@ -49,21 +50,24 @@ function main_loop(options)
     if number_of_files > 1
         inplace || check || return fatal("option `--inplace` or `--check` required with multiple input files")
         isnothing(output) || return fatal("option `--output` can not be used with multiple input files")
+        isempty(parsed_lines) || return fatal("option `--lines` can not be used with multiple input files")
     end
+
+    line_ranges = simplify_ranges(parsed_lines)
 
     success = true
     index = 1
 
     for filename in filenames
         success &= format_file(filename, read(filename, String), index,
-                               number_of_files, options)
+                               number_of_files, options, line_ranges)
         index += 1
     end
 
     if use_stdin_input
         name = isnothing(stdin_filename) ? "<stdin>" : stdin_filename
         success &= format_file(name, read(stdin, String), index,
-                               number_of_files, options)
+                               number_of_files, options, line_ranges)
     end
 
     return success ? 0 : 1
@@ -75,7 +79,8 @@ function fatal(message)
     return 1
 end
 
-function format_file(filename, content, index, number_of_files, options)
+function format_file(filename, content, index, number_of_files, options,
+                     line_ranges)
     (; check, diff, inplace, lines, output, verbose) = options
 
     if verbose
@@ -99,7 +104,7 @@ function format_file(filename, content, index, number_of_files, options)
     format_node!(node)
     success = true
     if check || verbose
-        success = content == write_node(node)
+        success = content == write_node(node, line_ranges, content)
     end
 
     if verbose
@@ -109,22 +114,22 @@ function format_file(filename, content, index, number_of_files, options)
 
     if !check
         if inplace
-            success && write_node(filename, node)
+            success && write_node(filename, node, line_ranges, content)
         elseif isnothing(output) || output == "-"
-            write_node(stdout, node)
+            write_node(stdout, node, line_ranges, content)
         else
-            write_node(output, node)
+            write_node(output, node, line_ranges, content)
         end
     end
 
     if diff
-        show_diff(filename, content, node)
+        show_diff(filename, node, line_ranges, content)
     end
 
     return success | !check
 end
 
-function show_diff(filename, content, node)
+function show_diff(filename, node, line_ranges, content)
     mktempdir() do tmpdir
         a_dir = mkdir(joinpath(tmpdir, "a"))
         b_dir = mkdir(joinpath(tmpdir, "b"))
@@ -132,7 +137,7 @@ function show_diff(filename, content, node)
         a_file = joinpath(a_dir, name)
         b_file = joinpath(b_dir, name)
         write(a_file, content)
-        write_node(b_file, node)
+        write_node(b_file, node, line_ranges, content)
         rel_a_file = relpath(a_file, tmpdir)
         rel_b_file = relpath(b_file, tmpdir)
         cmd = `git -C $tmpdir --no-pager diff --color=auto --no-index --no-prefix $rel_a_file $rel_b_file`
