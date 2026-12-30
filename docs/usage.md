@@ -24,7 +24,15 @@ OPTIONS
 
        -d, --diff
            Print the diff between the input and formatted output to stderr.
-           Requires `git` to be installed.
+
+       --diff-style=<style>
+           How to present the diff when --diff is active.
+           git: Use git to generate the diff. Requires git to be installed.
+           native: Generate a diff similar to git and mark whitespace changes.
+           inline: Mark whitespace changes inline. Only useful with a color
+                   terminal.
+           Default is native if output is directed to a file and otherwise
+           inline.
 
        -h, --help
            Print this message.

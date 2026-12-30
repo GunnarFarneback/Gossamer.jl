@@ -79,7 +79,7 @@ gossamer src/Gossamer.jl
 ```
 
 Check what changes `gossamer` would make to all Julia source files in
-a directory, shown as a git diff:
+a directory, shown as a diff:
 
 ```
 gossamer -cdv src

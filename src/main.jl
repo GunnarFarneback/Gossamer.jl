@@ -9,8 +9,8 @@ function @main(ARGS)
 end
 
 function main_loop(options)
-    (; check, diff, help, inplace, lines, output, stdin_filename, verbose,
-     version, self_compile, self_uncompile, files) = options
+    (; check, diff, diff_style, help, inplace, lines, output, stdin_filename,
+     verbose, version, self_compile, self_uncompile, files) = options
 
     # Ignore all other command line arguments if --version is present.
     if version
@@ -34,6 +34,14 @@ function main_loop(options)
     end
     if self_uncompile
         return Gossamer.self_uncompile()
+    end
+
+    if isnothing(diff_style)
+        diff_style = get(stderr, :color, false) ? "inline" : "native"
+    end
+
+    if diff_style ∉ ("git", "inline", "native")
+        return fatal("--diff-style can only be git/inline/native, not $(diff_style)")
     end
 
     parsed_lines, error_message = parse_lines(lines)
@@ -60,14 +68,16 @@ function main_loop(options)
 
     for filename in filenames
         success &= format_file(filename, read(filename, String), index,
-                               number_of_files, options, line_ranges)
+                               number_of_files, options, line_ranges,
+                               diff_style)
         index += 1
     end
 
     if use_stdin_input
         name = isnothing(stdin_filename) ? "<stdin>" : stdin_filename
         success &= format_file(name, read(stdin, String), index,
-                               number_of_files, options, line_ranges)
+                               number_of_files, options, line_ranges,
+                               diff_style)
     end
 
     return success ? 0 : 1
@@ -80,7 +90,7 @@ function fatal(message)
 end
 
 function format_file(filename, content, index, number_of_files, options,
-                     line_ranges)
+                     line_ranges, diff_style)
     (; check, diff, inplace, lines, output, verbose) = options
 
     if verbose
@@ -123,26 +133,10 @@ function format_file(filename, content, index, number_of_files, options,
     end
 
     if diff
-        show_diff(filename, node, line_ranges, content)
+        show_diff(filename, node, line_ranges, content, diff_style)
     end
 
     return success | !check
-end
-
-function show_diff(filename, node, line_ranges, content)
-    mktempdir() do tmpdir
-        a_dir = mkdir(joinpath(tmpdir, "a"))
-        b_dir = mkdir(joinpath(tmpdir, "b"))
-        name = basename(filename)
-        a_file = joinpath(a_dir, name)
-        b_file = joinpath(b_dir, name)
-        write(a_file, content)
-        write_node(b_file, node, line_ranges, content)
-        rel_a_file = relpath(a_file, tmpdir)
-        rel_b_file = relpath(b_file, tmpdir)
-        cmd = `git -C $tmpdir --no-pager diff --color=auto --no-index --no-prefix $rel_a_file $rel_b_file`
-        run(pipeline(ignorestatus(cmd), stdout = stderr))
-    end
 end
 
 function _showerror(e)
@@ -206,12 +200,12 @@ function self_compile()
 end
 
 function self_compile_is_compiled()
-    println(stderr,  "Gossamer is already compiled.")
+    println(stderr, "Gossamer is already compiled.")
     return 0
 end
 
 function self_uncompile()
-    println(stderr,  "Gossamer is not compiled.")
+    println(stderr, "Gossamer is not compiled.")
     return 0
 end
 
